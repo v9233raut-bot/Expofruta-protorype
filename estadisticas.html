@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estadísticas y Visualización - EXPOFRUTA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Estilos de componentes */
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        /* Estilos para el encabezado de la página de estadísticas */
+        .page-header {
+            background-color: #2d3748;
+            color: white;
+            padding: 1.5rem 0;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .page-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .page-header h1 {
+            font-size: 2rem;
+            margin: 0;
+        }
+        .page-header a {
+            color: #4CAF50;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border: 1px solid #4CAF50;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        .page-header a:hover {
+            background-color: #4CAF50;
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <header class="page-header">
+        <div class="container mx-auto px-4">
+            <h1>Estadísticas y Visualización de Exportaciones</h1>
+            <a href="index.html">Volver al Inicio</a>
+        </div>
+    </header>
+
+    <!-- Statistics Section -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">Estadísticas Clave de Exportación</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-green-50 p-6 rounded-xl text-center card-hover">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-apple-alt text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-green-800 mb-2">Total Exportado (USD)</h3>
+                    <p id="statTotalFob" class="text-3xl font-bold text-green-700">$0.00</p>
+                    <p class="text-green-600">Valor acumulado</p>
+                </div>
+                
+                <div class="bg-blue-50 p-6 rounded-xl text-center card-hover">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-globe-americas text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-blue-800 mb-2">Países Destino</h3>
+                    <p id="statCountries" class="text-3xl font-bold text-blue-700">0</p>
+                    <p class="text-blue-600">Países diferentes</p>
+                </div>
+                
+                <div class="bg-orange-50 p-6 rounded-xl text-center card-hover">
+                    <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-chart-line text-orange-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-orange-800 mb-2">Años Registrados</h3>
+                    <p id="statYears" class="text-3xl font-bold text-orange-700">0</p>
+                    <p class="text-orange-600">Años con datos</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Data Visualization Section -->
+    <section class="py-12 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">Visualización de Datos de Exportación</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Exportaciones por Producto (Valor FOB)</h3>
+                    <canvas id="productFobChart" width="400" height="300"></canvas>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Exportaciones por País (Valor FOB)</h3>
+                    <canvas id="countryFobChart" width="400" height="300"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="text-center">
+                <p>&copy; 2024 Analizador de Importaciones de Frutas - Colombia. Todos los derechos reservados.</p>
+                <p class="mt-2">Datos proporcionados por fuentes oficiales</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS (Bundle includes Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const API_BASE_URL = 'http://127.0.0.1:5000'; // Asegúrate de que esta URL coincida con la de tu backend Flask
+
+        let productFobChartInstance;
+        let countryFobChartInstance;
+
+        // Initialize charts and fetch data
+        async function initCharts() {
+            try {
+                // Fetch data for Product FOB Chart
+                const productFobResponse = await fetch(`${API_BASE_URL}/estadisticas/exportaciones_por_producto`);
+                const productFobData = await productFobResponse.json();
+
+                const productLabels = productFobData.map(item => item.producto);
+                const productValues = productFobData.map(item => item.total_fob);
+
+                const productCtx = document.getElementById('productFobChart').getContext('2d');
+                if (productFobChartInstance) productFobChartInstance.destroy(); // Destroy old chart if exists
+                productFobChartInstance = new Chart(productCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: productLabels,
+                        datasets: [{
+                            label: 'Valor FOB (USD)',
+                            data: productValues,
+                            backgroundColor: 'rgba(76, 175, 80, 0.8)',
+                            borderColor: 'rgba(76, 175, 80, 1)',
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                title: {
+                                    display: true,
+                                    text: 'Valor FOB (USD)'
+                                }
+                            }
+                        }
+                    }
+                });
+
+                // Fetch data for Country FOB Chart
+                const countryFobResponse = await fetch(`${API_BASE_URL}/estadisticas/exportaciones_por_pais`);
+                const countryFobData = await countryFobResponse.json();
+
+                const countryLabels = countryFobData.map(item => item.pais_destino);
+                const countryValues = countryFobData.map(item => item.total_fob);
+
+                const countryCtx = document.getElementById('countryFobChart').getContext('2d');
+                if (countryFobChartInstance) countryFobChartInstance.destroy(); // Destroy old chart if exists
+                countryFobChartInstance = new Chart(countryCtx, {
+                    type: 'pie',
+                    data: {
+                        labels: countryLabels,
+                        datasets: [{
+                            data: countryValues,
+                            backgroundColor: [
+                                'rgba(255, 99, 132, 0.8)', 'rgba(54, 162, 235, 0.8)', 'rgba(255, 206, 86, 0.8)',
+                                'rgba(75, 192, 192, 0.8)', 'rgba(153, 102, 255, 0.8)', 'rgba(255, 159, 64, 0.8)'
+                            ],
+                            borderColor: [
+                                'rgba(255, 99, 132, 1)', 'rgba(54, 162, 235, 1)', 'rgba(255, 206, 86, 1)',
+                                'rgba(75, 192, 192, 1)', 'rgba(153, 102, 255, 1)', 'rgba(255, 159, 64, 1)'
+                            ],
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: 'right',
+                            }
+                        }
+                    }
+                });
+
+                // Update statistics cards
+                updateStatisticsCards(productFobData, countryFobData);
+
+            } catch (error) {
+                console.error('Error fetching chart data:', error);
+                alert('No se pudieron cargar los datos de las estadísticas. Asegúrate de que el backend esté corriendo y la base de datos esté configurada.');
+            }
+        }
+
+        async function updateStatisticsCards(productData, countryData) {
+            let totalFob = 0;
+            if (productData && productData.length > 0) {
+                totalFob = productData.reduce((sum, item) => sum + item.total_fob, 0);
+            }
+            document.getElementById('statTotalFob').textContent = `$${totalFob.toLocaleString('es-CO', {minimumFractionDigits: 2})}`;
+            
+            document.getElementById('statCountries').textContent = countryData ? countryData.length : 0;
+
+            try {
+                const yearsResponse = await fetch(`${API_BASE_URL}/estadisticas/exportaciones_por_anio`);
+                const yearsData = await yearsResponse.json();
+                document.getElementById('statYears').textContent = yearsData ? yearsData.length : 0;
+            } catch (error) {
+                console.error('Error fetching years data:', error);
+                document.getElementById('statYears').textContent = 'N/A';
+            }
+        }
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            initCharts();
+        });
+    </script>
+</body>
+</html>
