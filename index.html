@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analizador EXPOFRUTA - Colombia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #4CAF50 0%, #8BC34A 50%, #CDDC39 100%);
+        }
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .data-input {
+            transition: all 0.3s ease;
+        }
+        .data-input:focus {
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.3);
+        }
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+        .hero-background-slider {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            animation: imageSlider 20s infinite ease-in-out;
+            z-index: 0;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 20px;
+        }
+        .hero-content img {
+            max-width: 200px;
+            margin-bottom: 20px;
+        }
+        @keyframes imageSlider {
+            0% { background-image: url('https://via.placeholder.com/1920x1080/4CAF50/FFFFFF?text=Colombia+1'); }
+            25% { background-image: url('https://via.placeholder.com/1920x1080/8BC34A/FFFFFF?text=Colombia+2'); }
+            50% { background-image: url('https://via.placeholder.com/1920x1080/CDDC39/FFFFFF?text=Colombia+3'); }
+            75% { background-image: url('https://via.placeholder.com/1920x1080/4CAF50/FFFFFF?text=Colombia+4'); }
+            100% { background-image: url('https://via.placeholder.com/1920x1080/8BC34A/FFFFFF?text=Colombia+1'); }
+        }
+        .news-card {
+            background-color: #fff;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <section class="hero-section">
+        <div class="hero-background-slider"></div>
+        <div class="hero-content">
+            <img src="https://via.placeholder.com/200x100?text=Logo+Expofruta" alt="Logo Expofruta">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Analizador EXPOFRUTA</h1>
+            <p class="text-xl md:text-2xl mb-8">Colombia - Datos en Tiempo Real</p>
+            <p class="text-lg md:text-xl">¡Impulsando el éxito de los emprendedores en el comercio exterior!</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mt-8">
+                <button onclick="window.location.href='estadisticas.html'" class="bg-white text-green-700 px-8 py-3 rounded-lg font-semibold hover:bg-green-50 transition duration-300 flex items-center">
+                    <i class="fas fa-chart-bar mr-2"></i>
+                    Ver Estadísticas y Visualización
+                </button>
+                <button onclick="window.location.href='gestion_productos.html'" class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-green-700 transition duration-300 flex items-center">
+                    <i class="fas fa-calculator mr-2"></i>
+                    Calcular Valor FOB
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">Noticias Empresariales sobre Comercio Exterior</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="news-card">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Nueva Regulación de Importación de Frutas</h3>
+                    <p class="text-gray-600 text-sm mb-3">15 de Octubre, 2023</p>
+                    <p class="text-gray-700">El gobierno ha anunciado nuevas regulaciones para la importación de frutas tropicales, buscando fortalecer la producción local y asegurar la calidad de los productos que ingresan al país.</p>
+                    <a href="#" class="text-green-600 hover:underline mt-3 block">Leer más</a>
+                </div>
+                <div class="news-card">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Crecimiento Récord en Exportaciones Agrícolas</h3>
+                    <p class="text-gray-600 text-sm mb-3">10 de Octubre, 2023</p>
+                    <p class="text-gray-700">Las exportaciones agrícolas de Colombia han alcanzado un nuevo récord en el último trimestre, impulsadas por la demanda de aguacate y banano en mercados internacionales.</p>
+                    <a href="#" class="text-green-600 hover:underline mt-3 block">Leer más</a>
+                </div>
+                <div class="news-card">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Acuerdo Comercial con la Unión Europea</h3>
+                    <p class="text-gray-600 text-sm mb-3">05 de Octubre, 2023</p>
+                    <p class="text-gray-700">Se ha firmado un nuevo acuerdo comercial con la Unión Europea que promete abrir nuevas oportunidades para los exportadores de frutas colombianas.</p>
+                    <a href="#" class="text-green-600 hover:underline mt-3 block">Leer más</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="text-center">
+                <p>&copy; 2024 Analizador de Importaciones de Frutas - Colombia. Todos los derechos reservados.</p>
+                <p class="mt-2">Datos proporcionados por fuentes oficiales</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
